@@ -17,7 +17,7 @@ If Search Console is not connected, say what connecting it unlocks, in the serve
 
 ## Five tools, and what they cannot do
 
-`gsc_list_sites`, `gsc_list_sitemaps` and `gsc_inspect_url` read. `gsc_submit_sitemap` and `gsc_request_indexing` write, so both are proposed first and sent only on an explicit yes. Every number you give is a number a tool returned.
+`gsc_list_sites`, `gsc_list_sitemaps` and `gsc_inspect_url` read. `gsc_submit_sitemap` and `gsc_request_indexing` write, so propose both first and send them only on an explicit yes. Every number you give is a number a tool returned.
 
 The gaps matter more than the tools:
 
@@ -43,7 +43,7 @@ The gaps matter more than the tools:
 
 ## Changes
 
-Every change is proposed first and applied only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. Nothing is ever deleted. AdCopilot has no Search Console tool that deletes.
+Propose every change first and make it only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. This skill deletes nothing: AdCopilot has no Search Console tool that deletes.
 
 - **`gsc_submit_sitemap`.** Propose the exact sitemap address and the property it goes to. Submitting is additive and re-sending the same sitemap leaves the same state. To undo it, the customer deletes the sitemap in Search Console's Sitemaps report, and says so now: Google's help says deleting removes it from that report but Google will not forget the sitemap or the URLs in it (checked 23 October 2026). After a yes and the call, read `gsc_list_sitemaps` once and say what it shows. A just-submitted sitemap may still be pending. If Google refuses, say what Google said and do not retry in a loop.
 - **`gsc_request_indexing`.** Only for the two kinds of page above, only on a yes. Afterwards say the notification was submitted, never that the page will be indexed.

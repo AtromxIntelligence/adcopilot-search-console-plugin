@@ -37,7 +37,7 @@ One headline line: the property, the dates read, and how clicks split between mo
 
 ## Changes
 
-Every change is proposed first and applied only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. Nothing is ever deleted. This skill changes nothing in Search Console and nothing on the site. Fixes to a page belong to the customer or their developer, and your guidance on them is advice, not something AdCopilot applies.
+Propose every change first and make it only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. This skill deletes nothing, and changes nothing in Search Console and nothing on the site. Fixes to a page belong to the customer or their developer, and your guidance on them is advice, not something AdCopilot applies.
 
 ## What breaks
 

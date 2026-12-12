@@ -41,7 +41,7 @@ Then one recommendation, as a proposal the customer can answer yes or no to, wit
 
 ## Changes
 
-Every change is proposed first and applied only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. Nothing is ever deleted. This skill is read-only: it recommends and changes nothing, and a change to the Google Ads account is the customer's to ask for.
+Propose every change first and make it only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. This skill is read-only: it recommends, changes nothing and deletes nothing, and a change to the Google Ads account is the customer's to ask for.
 
 ## What breaks
 

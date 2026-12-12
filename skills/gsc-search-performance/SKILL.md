@@ -48,7 +48,7 @@ Where a search ranks right now, searches where the site was not shown, any searc
 
 ## Changes
 
-Every change is proposed first and applied only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. Nothing is ever deleted. This skill makes no change in Search Console.
+Propose every change first and make it only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. This skill deletes nothing. This skill makes no change in Search Console.
 
 ## What breaks
 
