@@ -90,6 +90,8 @@ Or type a command: `seo-check` for a short read of your site, or `inspect` with 
 
 ## Version
 
+**0.1.2 (2026-12-18)** changes nothing you use. The listing, this README, the commands and the skills say that AdCopilot proposes each change first, in place of the older approval wording, and how to set your AI client to ask before AdCopilot's write tools. They name the connector `adcopilot`.
+
 **0.1.1 (2026-11-05)** changes nothing you use. The plugin folder now holds only the files Claude loads.
 
 **0.1.0 (2026-10-23, written against AdCopilot v2.44.0, live since 2026-10-22)** is the first release: three commands, four skills and the connector registration. Every tool name a skill uses was checked on 2026-10-23 against the connector's tool registry and its live tool list, and the Google facts the skills rely on against Google's own help and API pages the same day.
