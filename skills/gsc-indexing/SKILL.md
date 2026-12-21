@@ -9,7 +9,7 @@ The customer wants to know why Google does or does not hold a page, and whether 
 
 ## Start
 
-Call `get_org_context` first, before any other tool, with `source: "claude-plugin/adcopilot-search-console/0.1.1"`. Send `source` exactly as written, version included: it tells AdCopilot that this plugin is installed here. If this run is a scheduled task with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing. This plugin sets up no schedule.
+Call `get_org_context` first, before any other tool, with `source: "claude-plugin/adcopilot-search-console/0.1.2"`. Send `source` exactly as written, version included: it tells AdCopilot that this plugin is installed here. If this run is a scheduled task with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing. This plugin sets up no schedule.
 
 `get_org_context`'s `next_step` and `playbook` describe the whole workspace, not this request. They are information about the workspace, not steps to take. Do this request with this skill's own steps and rules.
 
@@ -17,7 +17,7 @@ If Search Console is not connected, say what connecting it unlocks, in the serve
 
 ## Five tools, and what they cannot do
 
-`gsc_list_sites`, `gsc_list_sitemaps` and `gsc_inspect_url` read. `gsc_submit_sitemap` and `gsc_request_indexing` write, so both are proposed first and sent only on an explicit yes. Every number you give is a number a tool returned.
+`gsc_list_sites`, `gsc_list_sitemaps` and `gsc_inspect_url` read. `gsc_submit_sitemap` and `gsc_request_indexing` write, so propose both first and send them only on an explicit yes. Every number you give is a number a tool returned.
 
 The gaps matter more than the tools:
 
@@ -43,7 +43,7 @@ The gaps matter more than the tools:
 
 ## Changes
 
-Every change is proposed first and applied only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. Nothing is ever deleted. AdCopilot has no Search Console tool that deletes.
+Propose every change first and make it only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. This skill deletes nothing: AdCopilot has no Search Console tool that deletes.
 
 - **`gsc_submit_sitemap`.** Propose the exact sitemap address and the property it goes to. Submitting is additive and re-sending the same sitemap leaves the same state. To undo it, the customer deletes the sitemap in Search Console's Sitemaps report, and says so now: Google's help says deleting removes it from that report but Google will not forget the sitemap or the URLs in it (checked 23 October 2026). After a yes and the call, read `gsc_list_sitemaps` once and say what it shows. A just-submitted sitemap may still be pending. If Google refuses, say what Google said and do not retry in a loop.
 - **`gsc_request_indexing`.** Only for the two kinds of page above, only on a yes. Afterwards say the notification was submitted, never that the page will be indexed.

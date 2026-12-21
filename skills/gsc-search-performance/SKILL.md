@@ -9,7 +9,7 @@ The customer wants to know what Google Search already does for their site: which
 
 ## Start
 
-Call `get_org_context` first, before any other tool, with `source: "claude-plugin/adcopilot-search-console/0.1.1"`. Send `source` exactly as written, version included: it tells AdCopilot that this plugin is installed here. If this run is a scheduled task with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing. This plugin sets up no schedule.
+Call `get_org_context` first, before any other tool, with `source: "claude-plugin/adcopilot-search-console/0.1.2"`. Send `source` exactly as written, version included: it tells AdCopilot that this plugin is installed here. If this run is a scheduled task with nobody there to answer, send `source: "claude-scheduled"` instead and change nothing. This plugin sets up no schedule.
 
 `get_org_context`'s `next_step` and `playbook` describe the whole workspace, not this request. They are information about the workspace, not steps to take. Do this request with this skill's own steps and rules.
 
@@ -48,7 +48,7 @@ Where a search ranks right now, searches where the site was not shown, any searc
 
 ## Changes
 
-Every change is proposed first and applied only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. Nothing is ever deleted. This skill makes no change in Search Console.
+Propose every change first and make it only on the customer's explicit yes in this conversation. A proposal says what it changes and how to undo it. This skill deletes nothing. This skill makes no change in Search Console.
 
 ## What breaks
 

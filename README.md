@@ -1,11 +1,11 @@
 # AdCopilot for Google Search Console (SEO)
 
-SEO, Search Console, keywords, indexing and page experience from your AI client. AdCopilot reads your Google Search Console and shows which searches and pages earn clicks, the queries you nearly rank for, why a page is or is not indexed, whether Google reads your sitemap, and how mobile and desktop compare. It proposes any change first, such as submitting a sitemap, and makes it only on your yes.
+SEO, Search Console, keywords, indexing and page experience from your AI client. AdCopilot reads your Google Search Console and shows which searches and pages earn clicks, the queries you nearly rank for, why a page is or is not indexed, whether Google reads your sitemap, and how mobile and desktop compare. AdCopilot proposes each change first, such as submitting a sitemap.
 
 What works today through the AdCopilot connector:
 
 - **Search performance.** Which queries and pages earn clicks, by country and device (`gsc_search_analytics`): queries you nearly rank for (average position about 8 to 20), click-through gaps, and brand against non-brand. With Google Ads connected it adds Google's monthly search counts for the queries it names (`get_keyword_metrics`), labelled as estimates.
-- **Indexing and sitemaps.** Why a page is or is not indexed, in Google's own words, from `gsc_inspect_url`, sampled across your page families and never claimed for the whole site; and whether Google reads your sitemap, from `gsc_list_sitemaps`. A sitemap submit with `gsc_submit_sitemap` is proposed first and sent only on your yes.
+- **Indexing and sitemaps.** Why a page is or is not indexed, in Google's own words, from `gsc_inspect_url`, sampled across your page families and never claimed for the whole site; and whether Google reads your sitemap, from `gsc_list_sitemaps`. AdCopilot proposes a sitemap submit with `gsc_submit_sitemap` first.
 - **Page experience, as far as Search Console's API shows it.** Mobile against desktop clicks, click-through and position, and how Google crawled a page and which canonical it chose.
 - **Paid against organic.** With Google Ads connected too, the searches you pay for that you already rank for, and the ones you rank for and never advertise on, from `paid_vs_organic`. It only reads.
 
@@ -42,7 +42,7 @@ Signing in links your AdCopilot workspace, so you need an AdCopilot account. You
 
 ## Already use another AdCopilot plugin?
 
-There is one connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
+There is one `adcopilot` connector and one AdCopilot account, whichever AdCopilot plugins you add. Every AdCopilot plugin points at the same address for `adcopilot`, so your AI client treats them as one connector. In Claude Code, `/mcp` shows the connector once, under whichever AdCopilot plugin loaded first, and the sign-in belongs to that entry. If Claude asks you to sign in again after you add or remove an AdCopilot plugin, run `/mcp` and sign in once.
 
 ## What you get
 
@@ -63,11 +63,13 @@ Every skill starts with `get_org_context`, which tells AdCopilot this plugin is 
 
 ## What it will not do
 
-It will not change anything without your explicit yes in the conversation; each change is proposed first, with what it changes and how to undo it. Its skills never delete anything: AdCopilot has no Search Console tool that deletes, and the skills only read Google Ads. It does not read Core Web Vitals, the HTTPS report, manual actions, security issues, other search engines or rank trackers. It schedules nothing, sends no email and changes no page on your site.
+AdCopilot proposes each change first, with what it changes and how to undo it. For a hard stop, set your AI client to ask before AdCopilot's write tools: Needs approval in Claude; in Cursor, set the run mode to Allowlist and keep them off the allowlist (Cursor's cloud agents never ask).
+
+Its skills never delete anything: AdCopilot has no Search Console tool that deletes, and the skills only read Google Ads. It does not read Core Web Vitals, the HTTPS report, manual actions, security issues, other search engines or rank trackers. It schedules nothing, sends no email and changes no page on your site.
 
 ## Data
 
-The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads and, on your yes, writes your Google products through Google's APIs with your Google sign-in. The [privacy policy](https://adcopilot.cloud/privacy) and the [terms](https://adcopilot.cloud/terms) say what it stores. The plugin holds no key, token or password and reads none from your machine.
+The plugin is instructions only: it runs no code and sends nothing anywhere itself. The AdCopilot connector at mcp.adcopilot.cloud reads your Google products and makes changes there, each proposed first, through Google's APIs with your Google sign-in. The [privacy policy](https://adcopilot.cloud/privacy) and the [terms](https://adcopilot.cloud/terms) say what it stores. The plugin holds no key, token or password and reads none from your machine.
 
 ## Example prompts
 
@@ -87,6 +89,8 @@ Or type a command: `seo-check` for a short read of your site, or `inspect` with 
 - A security problem: report it to support@adcopilot.cloud.
 
 ## Version
+
+**0.1.2 (2026-12-18)** changes nothing you use. The listing, this README, the commands and the skills say that AdCopilot proposes each change first, in place of the older approval wording, and how to set your AI client to ask before AdCopilot's write tools. They name the connector `adcopilot`.
 
 **0.1.1 (2026-11-05)** changes nothing you use. The plugin folder now holds only the files Claude loads.
 
